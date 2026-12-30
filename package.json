@@ -1,0 +1,50 @@
+{
+	"name": "meadownw.com",
+	"version": "0.0.1",
+	"private": true,
+	"type": "module",
+	"imports": {
+		"#lib": "./src/lib/index.js",
+		"#lib/*": "./src/lib/*"
+	},
+	"scripts": {
+		"dev": "vp dev",
+		"dev:host": "vp dev --host",
+		"build": "vp build",
+		"build:worker": "vp build && vp exec wrangler build --experimental-new-config --experimental-cf-build-output",
+		"deploy": "vp run build:worker && vp exec cf deploy --prebuilt",
+		"preview": "vp preview",
+		"bp": "vp build && vp preview",
+		"bp:host": "vp build && vp preview --host",
+		"prepare": "vp config --no-agent; svelte-kit sync || echo ''",
+		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
+		"check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch"
+	},
+	"devDependencies": {
+		"@better-captcha/svelte": "^0.9.0",
+		"@lucide/svelte": "^1.96.0",
+		"@sveltejs/adapter-cloudflare": "^8.0.0",
+		"@sveltejs/enhanced-img": "^1.0.2",
+		"@sveltejs/kit": "^3.7.0",
+		"@sveltejs/vite-plugin-svelte": "^7.4.0",
+		"@tailwindcss/vite": "^4.3.5",
+		"cf": "^1.0.0-beta.16",
+		"svelte": "^5.63.1",
+		"svelte-check": "^4.8.2",
+		"tailwindcss": "^4.3.5",
+		"typescript": "^6.0.3",
+		"vite": "^8.0.12",
+		"vite-plus": "1.12.0",
+		"wrangler": "^4.166.0"
+	},
+	"overrides": {
+		"vite": "npm:@voidzero-dev/vite-plus-core@8.4.5000"
+	},
+	"devEngines": {
+		"packageManager": {
+			"name": "bun",
+			"version": "1.4.2",
+			"onFail": "download"
+		}
+	}
+}

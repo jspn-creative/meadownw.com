@@ -1,0 +1,132 @@
+@import "tailwindcss";
+
+/* Static so every token is emitted, including the ones only custom CSS reads. */
+@theme static {
+	--font-sans: "Bricolage Grotesque", system-ui, sans-serif;
+	--font-display: "Bricolage Grotesque", system-ui, sans-serif;
+	--color-canvas: #fdfcf9;
+	--color-paper: #f2efe3;
+	--color-paper-pill: #e6e0cd;
+	--color-hairline: #e7e4dd;
+	--color-muted: #756d60;
+	--color-ink: #1c1917;
+	--color-field: #4c7a2f;
+	--color-field-deep: #3a6122;
+	--color-highlight: color-mix(in oklch, var(--color-field) 8%, transparent);
+	--color-selected: color-mix(in oklch, var(--color-field) 24%, #fff);
+	--radius-sm: calc(var(--radius) * 0.2);
+	--radius-md: calc(var(--radius) * 0.3);
+	--radius-lg: calc(var(--radius) * 0.4);
+	--radius-xl: calc(var(--radius) * 0.6);
+	--radius-2xl: calc(var(--radius) * 0.8);
+	--radius-3xl: var(--radius);
+	--shadow-shell: 0 4px 20px -8px oklch(from var(--color-ink) l c h / 0.12);
+	--shadow-raised: 0 2px 6px -2px oklch(from var(--color-ink) l c h / 0.08);
+	--shadow-floating:
+		0 8px 24px -8px oklch(from var(--color-ink) l c h / 0.16),
+		0 2px 6px oklch(from var(--color-ink) l c h / 0.06);
+	--ease-shell: cubic-bezier(0.23, 1, 0.32, 1);
+	/* The page gutter is the horizontal inset of a page's content, widened by the base layer as the viewport grows. */
+	--spacing-page: calc(var(--spacing) * 5);
+}
+
+@layer base {
+	:root {
+		color-scheme: light;
+		/* Every corner derives from this one value. */
+		--radius: 14px;
+		@media (min-width: 40rem) {
+			--spacing-page: calc(var(--spacing) * 8);
+		}
+		@media (min-width: 64rem) {
+			--spacing-page: calc(var(--spacing) * 10);
+		}
+	}
+	html {
+		@apply bg-canvas text-ink min-w-80;
+	}
+	body {
+		@apply font-sans text-base antialiased;
+		text-rendering: optimizeLegibility;
+	}
+	p {
+		@apply leading-normal;
+	}
+	button {
+		@apply cursor-pointer;
+	}
+	::selection {
+		background: var(--color-selected);
+		color: var(--color-ink);
+	}
+	:focus-visible {
+		outline: 2px solid var(--color-field);
+		outline-offset: 2px;
+	}
+}
+
+@layer components {
+	.display {
+		@apply font-display leading-none tracking-tight text-balance;
+	}
+	.link {
+		@apply text-field-deep underline underline-offset-2;
+		@media (hover: hover) and (pointer: fine) {
+			&:hover {
+				@apply text-ink;
+			}
+		}
+	}
+	/* Content that arrives after the page fades up into place. Set --enter-delay to stagger siblings. */
+	.enter {
+		@media (prefers-reduced-motion: no-preference) {
+			animation: enter var(--enter-duration, 600ms) var(--ease-shell) var(--enter-delay, 0s) backwards;
+		}
+	}
+	/* The rings sit behind the top of the page and dissolve toward their edges. */
+	.motif {
+		mask-image:
+			radial-gradient(100% 100% at 50% 50%, black 0%, rgb(0 0 0 / 0.55) 55%, transparent 92%),
+			linear-gradient(to bottom, rgb(0 0 0 / 0.6), rgb(0 0 0 / 0.1) 90%, rgb(0 0 0 / 0.8));
+		mask-composite: intersect;
+	}
+}
+
+@keyframes enter {
+	from {
+		opacity: 0;
+		transform: translateY(1rem);
+	}
+}
+
+/* Page changes: the header and footer hold still while the old page lifts away and the new page settles in. */
+@media (prefers-reduced-motion: no-preference) {
+	::view-transition-old(page) {
+		animation: page-out 200ms ease-in both;
+	}
+	::view-transition-new(page) {
+		animation: page-in 480ms var(--ease-shell) 140ms both;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	::view-transition-group(*),
+	::view-transition-old(*),
+	::view-transition-new(*) {
+		animation: none;
+	}
+}
+
+@keyframes page-out {
+	to {
+		opacity: 0;
+		transform: translateY(-0.75rem);
+	}
+}
+
+@keyframes page-in {
+	from {
+		opacity: 0;
+		transform: translateY(1rem);
+	}
+}

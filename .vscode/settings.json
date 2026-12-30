@@ -1,0 +1,51 @@
+{
+	"files.associations": {
+		"*.css": "tailwindcss"
+	},
+	"npm.scriptRunner": "vp",
+	"editor.defaultFormatter": "oxc.oxc-vscode",
+	"[typescript]": {
+		"editor.defaultFormatter": "oxc.oxc-vscode"
+	},
+	"[javascript]": {
+		"editor.defaultFormatter": "oxc.oxc-vscode"
+	},
+	"[svelte]": {
+		"editor.defaultFormatter": "oxc.oxc-vscode"
+	},
+	"[html]": {
+		"editor.defaultFormatter": "oxc.oxc-vscode"
+	},
+	"[css]": {
+		"editor.defaultFormatter": "oxc.oxc-vscode"
+	},
+	"oxc.fmt.disableNestedConfig": true,
+	"editor.formatOnSave": true,
+	"editor.formatOnSaveMode": "file",
+	"editor.codeActionsOnSave": {
+		"source.fixAll.oxc": "always"
+	},
+	"workbench.colorCustomizations": {
+		"titleBar.activeBackground": "#1c262a",
+		"titleBar.activeForeground": "#e7f1f4",
+		"titleBar.inactiveBackground": "#1a1f22",
+		"titleBar.inactiveForeground": "#4d6261",
+		"commandCenter.border": "#D94411",
+		"focusBorder": "#D94411B3",
+		"button.background": "#D94411",
+		"button.border": "#D94411",
+		"badge.background": "#D94411",
+		"activityBarBadge.background": "#D94411",
+		"agentsBadge.background": "#D94411",
+		"agentsUnreadBadge.background": "#D94411",
+		"quickInputList.focusBackground": "#D94411",
+		"tab.activeBorderTop": "#D94411",
+		"textLink.foreground": "#D94411",
+		"textLink.activeForeground": "#D94411",
+		"editor.selectionBackground": "#D9441128",
+		"terminal.selectionBackground": "#D9441128",
+		"editor.inactiveSelectionBackground": "#D9441128",
+		"commandCenter.foreground": "#979695",
+		"commandCenter.activeForeground": "#979695"
+	}
+}
